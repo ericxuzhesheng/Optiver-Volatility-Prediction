@@ -56,7 +56,7 @@ def train_neural(name, train_x, train_y, valid_x, args, device):
     dataset = TensorDataset(train_tensor, torch.from_numpy(train_y / y_scale))
     batches = DataLoader(dataset, batch_size=args.batch_size, shuffle=True)
 
-    torch.manual_seed(args.seed)
+    torch.manual_seed(args.training_seed)
     model = VolatilityNet(name, *train_x.shape[1:]).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     model.train()
@@ -146,8 +146,11 @@ def main():
     parser.add_argument("--boost-rounds", type=int, default=200)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--training-seed", type=int, help="Neural initialization and batch order (defaults to --seed)")
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     args = parser.parse_args()
+    if args.training_seed is None:
+        args.training_seed = args.seed
     if min(args.epochs, args.batch_size, args.boost_rounds, args.threads) < 1 or args.folds < 2:
         parser.error("Use at least two folds and positive epochs, batch size, boost rounds and threads")
     if args.device == "cuda" and not torch.cuda.is_available():

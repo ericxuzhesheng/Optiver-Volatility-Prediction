@@ -2,5 +2,5 @@ data/
 .venv/
 __pycache__/
 *.npz
-results/
+results/**/predictions.csv
 results-*/
