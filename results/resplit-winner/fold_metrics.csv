@@ -1,0 +1,4 @@
+fold,model,rows,rmspe
+1,market_stock_gru,143020,0.22304395699920457
+2,market_stock_gru,143014,0.22639810069746963
+3,market_stock_gru,142898,0.22505057832919295

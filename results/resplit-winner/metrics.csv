@@ -1,0 +1,5 @@
+group,model,rows,rmspe
+all,market_stock_gru,428932,0.22483501895539654
+high,market_stock_gru,142951,0.23256475035661037
+low,market_stock_gru,143049,0.23518309587939912
+middle,market_stock_gru,142932,0.20554935883741068
